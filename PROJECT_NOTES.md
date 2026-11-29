@@ -1,4 +1,5 @@
 # Voyage — Travel Website (Project Notes for Viva)
+**Team:** Suhas M N & Srujan · Mysuru, Karnataka
 
 **Tech:** HTML5 · CSS3 · JavaScript (no frameworks, no libraries)
 **Demo login:** demo@voyage.com / Demo@1234

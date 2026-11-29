@@ -9,18 +9,18 @@ const store = {
 
 /* ---------- Data ---------- */
 const DESTINATIONS = [
-  { id: 'alps', name: 'Swiss Alps', loc: 'Switzerland', cat: 'mountain', price: 1890, days: 7, rating: 4.9, desc: 'Cog railways, glacier trails and cosy chalets beneath snow-capped peaks.' },
-  { id: 'bali', name: 'Bali', loc: 'Indonesia', cat: 'beach', price: 1240, days: 8, rating: 4.8, desc: 'Rice terraces, temple sunsets and surf-ready beaches on the Island of Gods.' },
-  { id: 'amazon', name: 'Amazon Rainforest', loc: 'Brazil', cat: 'nature', price: 1650, days: 6, rating: 4.7, desc: 'Canopy walks, river cruises and wildlife encounters deep in the jungle.' },
-  { id: 'sahara', name: 'Sahara Desert', loc: 'Morocco', cat: 'adventure', price: 1120, days: 5, rating: 4.8, desc: 'Camel treks across golden dunes and nights under a sky full of stars.' },
-  { id: 'tokyo', name: 'Tokyo', loc: 'Japan', cat: 'city', price: 2100, days: 9, rating: 4.9, desc: 'Neon nights, world-class food and quiet shrines in the world’s busiest metropolis.' },
-  { id: 'iceland', name: 'Northern Lights', loc: 'Iceland', cat: 'nature', price: 1980, days: 6, rating: 4.9, desc: 'Chase the aurora, soak in geothermal lagoons and drive past glaciers.' },
-  { id: 'maldives', name: 'Maldives', loc: 'Indian Ocean', cat: 'beach', price: 2450, days: 5, rating: 4.9, desc: 'Overwater villas, turquoise lagoons and some of the best snorkelling on earth.' },
-  { id: 'kyoto', name: 'Kyoto', loc: 'Japan', cat: 'city', price: 1760, days: 7, rating: 4.8, desc: 'Ancient temples, tea ceremonies and lantern-lit streets at golden hour.' },
-  { id: 'patagonia', name: 'Patagonia', loc: 'Chile & Argentina', cat: 'mountain', price: 2290, days: 10, rating: 4.8, desc: 'Granite spires, wind-swept steppe and some of the planet’s finest trekking.' },
-  { id: 'santorini', name: 'Santorini', loc: 'Greece', cat: 'city', price: 1520, days: 6, rating: 4.7, desc: 'Whitewashed villages, blue domes and caldera sunsets over the Aegean.' },
-  { id: 'serengeti', name: 'Serengeti', loc: 'Tanzania', cat: 'adventure', price: 2750, days: 8, rating: 4.9, desc: 'Witness the great migration on an unforgettable safari across endless plains.' },
-  { id: 'norway', name: 'Norwegian Fjords', loc: 'Norway', cat: 'nature', price: 1830, days: 7, rating: 4.8, desc: 'Cruise between sheer cliffs and waterfalls in the land of the midnight sun.' }
+  { id: 'alps', name: 'Swiss Alps', loc: 'Switzerland', cat: 'mountain', price: 157000, days: 7, rating: 4.9, desc: 'Cog railways, glacier trails and cosy chalets beneath snow-capped peaks.' },
+  { id: 'bali', name: 'Bali', loc: 'Indonesia', cat: 'beach', price: 103000, days: 8, rating: 4.8, desc: 'Rice terraces, temple sunsets and surf-ready beaches on the Island of Gods.' },
+  { id: 'amazon', name: 'Amazon Rainforest', loc: 'Brazil', cat: 'nature', price: 137000, days: 6, rating: 4.7, desc: 'Canopy walks, river cruises and wildlife encounters deep in the jungle.' },
+  { id: 'sahara', name: 'Sahara Desert', loc: 'Morocco', cat: 'adventure', price: 93000, days: 5, rating: 4.8, desc: 'Camel treks across golden dunes and nights under a sky full of stars.' },
+  { id: 'tokyo', name: 'Tokyo', loc: 'Japan', cat: 'city', price: 174000, days: 9, rating: 4.9, desc: 'Neon nights, world-class food and quiet shrines in the world’s busiest metropolis.' },
+  { id: 'iceland', name: 'Northern Lights', loc: 'Iceland', cat: 'nature', price: 164000, days: 6, rating: 4.9, desc: 'Chase the aurora, soak in geothermal lagoons and drive past glaciers.' },
+  { id: 'maldives', name: 'Maldives', loc: 'Indian Ocean', cat: 'beach', price: 203000, days: 5, rating: 4.9, desc: 'Overwater villas, turquoise lagoons and some of the best snorkelling on earth.' },
+  { id: 'kyoto', name: 'Kyoto', loc: 'Japan', cat: 'city', price: 146000, days: 7, rating: 4.8, desc: 'Ancient temples, tea ceremonies and lantern-lit streets at golden hour.' },
+  { id: 'patagonia', name: 'Patagonia', loc: 'Chile & Argentina', cat: 'mountain', price: 190000, days: 10, rating: 4.8, desc: 'Granite spires, wind-swept steppe and some of the planet’s finest trekking.' },
+  { id: 'santorini', name: 'Santorini', loc: 'Greece', cat: 'city', price: 126000, days: 6, rating: 4.7, desc: 'Whitewashed villages, blue domes and caldera sunsets over the Aegean.' },
+  { id: 'serengeti', name: 'Serengeti', loc: 'Tanzania', cat: 'adventure', price: 228000, days: 8, rating: 4.9, desc: 'Witness the great migration on an unforgettable safari across endless plains.' },
+  { id: 'norway', name: 'Norwegian Fjords', loc: 'Norway', cat: 'nature', price: 152000, days: 7, rating: 4.8, desc: 'Cruise between sheer cliffs and waterfalls in the land of the midnight sun.' }
 ];
 DESTINATIONS.forEach(d => { d.img = d.img || `img/${d.id}.jpg`; });
 const GALLERY = DESTINATIONS.map(d => ({ src: d.img, title: d.name, place: d.loc, cat: d.cat }));
@@ -47,7 +47,7 @@ const Favs = {
 const Cmp = { ids: [] };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = n => '$' + n.toLocaleString('en-US');
+const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
 
 /* ---------- Theme ---------- */
 function applyTheme(t) {
@@ -557,7 +557,7 @@ if (contact) {
   const root = $('#matchCard'); if (!root) return;
   const steps = [
     { q: 'What’s your travel vibe?', key: 'cat', opts: [['🏔️', 'Mountains', 'mountain'], ['🏖️', 'Beaches', 'beach'], ['🌿', 'Nature', 'nature'], ['🏙️', 'Cities', 'city'], ['🧗', 'Adventure', 'adventure']] },
-    { q: 'What’s your budget per person?', key: 'budget', opts: [['💵', 'Under $1,500', 1500], ['💳', 'Up to $2,000', 2000], ['💎', '$2,000 and above', 99999]] },
+    { q: 'What’s your budget per person?', key: 'budget', opts: [['💵', 'Under ₹1,25,000', 125000], ['💳', 'Up to ₹1,65,000', 165000], ['💎', '₹1,65,000 and above', 99999999]] },
     { q: 'How many days can you travel?', key: 'days', opts: [['⚡', '5–6 days', [5, 6]], ['🗓️', '7–8 days', [7, 8]], ['🧳', '9+ days', [9, 14]]] }
   ];
   let i = 0, ans = {};
@@ -571,7 +571,7 @@ if (contact) {
   }
   function score(d) {
     let sc = d.cat === ans.cat ? 50 : 0;
-    sc += d.price <= ans.budget ? 30 : Math.max(0, 30 - (d.price - ans.budget) / 40);
+    sc += d.price <= ans.budget ? 30 : Math.max(0, 30 - (d.price - ans.budget) / 3300);
     const [a, b] = ans.days, dist = d.days < a ? a - d.days : d.days > b ? d.days - b : 0;
     return Math.round(sc + Math.max(0, 20 - dist * 5));
   }

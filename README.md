@@ -2,7 +2,7 @@
 
 A modern, responsive, **4-page travel website** built with plain **HTML, CSS and JavaScript** (no frameworks). Voyage doesn't just list destinations — it helps visitors **decide** with a Smart Match quiz, side-by-side comparison, favourites and a personal trips dashboard.
 
-🔗 **Live demo:** https://voyage-travel-website-ten.vercel.app
+🔗 **Live demo:** https://suhashustles.github.io/voyage-travel-website/
 
 ---
 
@@ -74,6 +74,9 @@ Voyage turns the browsing experience into a guided one:
 ### Dark mode
 ![Dark mode](screenshots/10-dark-mode.png)
 
+### Contact page
+![Contact](screenshots/12-contact.png)
+
 ### Mobile
 <img src="screenshots/11-mobile.png" alt="Mobile view" width="320">
 
@@ -126,7 +129,8 @@ No installation needed.
 - All data (accounts, favourites, trips) lives in your browser's `localStorage`; nothing is sent to a server. A production site would use a backend and hashed passwords.
 - Destination pictures are original vector artwork generated for this project.
 
-## Author
+## Authors
 
-**Suhas M N** — [@SuhasHustles](https://github.com/SuhasHustles)
+**Suhas M N** — [@SuhasHustles](https://github.com/SuhasHustles) and **Srujan**
 
+Mysuru, Karnataka, India
