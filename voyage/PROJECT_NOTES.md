@@ -44,5 +44,5 @@
 - **How does Smart Match work?** `score(d)` adds category + budget + duration points; destinations are sorted by score; top 3 shown.
 - **How is it responsive?** CSS Grid/Flex + `@media (max-width: 980px / 820px / 600px)`.
 - **How does dark mode persist?** Theme saved in localStorage and applied via `data-theme` on `<html>`.
-- **Files:** `styles.css` (design), `script.js` (all behaviour), `img/` (pictures + your logo).
+- **Files:** `css/styles.css` (design), `js/script.js` (all behaviour), `img/` (pictures + your logo).
 - **To see the loading screen again:** close the tab and open the site in a new tab (it shows once per session).
