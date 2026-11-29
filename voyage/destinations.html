@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinations — Voyage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="styles.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('voyage-theme'))||'light'}catch(e){}</script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><img class="logo-img" src="img/logo.png" alt="" height="44">Voyage</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="login.html">Login &amp; Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="user-chip"><span class="avatar">U</span><span class="name"></span><button type="button">Logout</button></div>
+      <a href="login.html" class="btn btn-primary btn-sm login-link">Login</a>
+      <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container"><span class="eyebrow" style="color:#5eead4">Destinations</span><h1>Find your perfect getaway</h1><p>Filter by travel style, search by name or sort by price — then request a quote in seconds.</p></div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="mountain">Mountain</button>
+        <button class="chip" data-cat="beach">Beach</button>
+        <button class="chip" data-cat="nature">Nature</button>
+        <button class="chip" data-cat="city">City</button>
+        <button class="chip" data-cat="adventure">Adventure</button>
+        <button class="chip" data-cat="fav">♥ Favourites (0)</button>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="search-box"><input id="destSearch" type="search" placeholder="Search destinations…" aria-label="Search destinations"></div>
+        <div class="field" style="margin:0"><select id="destSort" aria-label="Sort" style="border-radius:999px;padding:12px 18px">
+          <option value="featured">Sort: Featured</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top rated</option>
+        </select></div>
+      </div>
+    </div>
+    <p id="destCount" style="color:var(--muted);margin-bottom:20px"></p>
+    <div class="grid grid-3" id="destGrid"></div>
+    <div class="empty" id="destEmpty"><div style="font-size:3rem">🧳</div><h3>No destinations match your search</h3><p>Try a different keyword or clear the filters.</p></div>
+  </div>
+</section>
+
+<section style="background:var(--surface-2)">
+  <div class="container split">
+    <div class="reveal left"><span class="eyebrow">Our promise</span><h2 style="font-size:2.1rem;margin-bottom:12px">Every trip comes with more than a ticket</h2>
+      <ul class="check-list"><li>Local, English-speaking guides</li><li>Handpicked boutique stays</li><li>Free itinerary changes up to 14 days out</li><li>24/7 on-trip support</li></ul>
+      <a href="login.html#contact" class="btn btn-primary">Talk to a travel expert</a></div>
+    <img class="reveal right" src="img/serengeti.svg" alt="Sunset over the savannah">
+  </div>
+</section>
+
+<!-- Trip modal -->
+<div class="modal" id="tripModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
+    <div class="modal-img"><img src="img/alps.svg" alt=""></div>
+    <div class="modal-body">
+      <h3 id="mTitle"></h3>
+      <div class="meta" id="mMeta"></div>
+      <p id="mDesc" style="color:var(--muted);margin-bottom:18px"></p>
+      <h4 style="margin-bottom:12px">Plan this trip</h4>
+      <div class="alert" id="tripAlert"></div>
+      <form id="tripForm" novalidate>
+        <div class="field"><label for="tName">Full name</label><input id="tName" type="text" placeholder="Jane Doe" autocomplete="name"></div>
+        <div class="field"><label for="tEmail">Email</label><input id="tEmail" type="email" placeholder="jane@example.com" autocomplete="email"></div>
+        <div class="row-2">
+          <div class="field"><label for="tDate">Travel date</label><input id="tDate" type="date"></div>
+          <div class="field"><label for="tPeople">Travellers</label><input id="tPeople" type="number" min="1" max="12" value="2"></div>
+        </div>
+        <p style="margin-bottom:14px">Estimated total: <b class="price" id="tTotal"></b></p>
+        <button class="btn btn-primary btn-block" type="submit">Request quote</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="index.html" class="logo" style="color:#fff"><img class="logo-img" src="img/logo.png" alt="" height="44">Voyage</a><p style="margin-top:14px">Curated journeys to the world’s most beautiful places.</p>
+        <div class="socials"><a href="#" aria-label="Instagram">📸</a><a href="#" aria-label="Twitter">🐦</a><a href="#" aria-label="YouTube">▶️</a></div></div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="login.html#register">Register</a></li><li><a href="login.html#mytrips">My Trips</a></li><li><a href="login.html#contact">Contact us</a></li><li><a href="#" data-policy>Privacy Policy</a></li></ul></div>
+      <div><h4>Newsletter</h4><p>Get monthly inspiration and deals.</p>
+        <form class="news news-form" novalidate><input type="email" placeholder="your@email.com" aria-label="Email"><button class="btn btn-primary btn-sm" type="submit">Join</button></form><div class="news-msg"></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Voyage Travel Co. All rights reserved.</span><span>Made with ♥ for explorers</span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

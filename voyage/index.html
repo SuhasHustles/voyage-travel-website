@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage — Travel Beyond the Ordinary</title>
+<meta name="description" content="Voyage curates unforgettable journeys to the world's most beautiful destinations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="styles.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('voyage-theme'))||'light'}catch(e){}</script>
+</head>
+<body>
+<div class="loader" id="loader" aria-label="Loading"><img src="img/logo.png" alt="Voyage"><div class="loader-bar"><i></i></div><p>Packing your bags…</p></div>
+<script>try{if(sessionStorage.getItem('voyage-loaded'))document.getElementById('loader').remove()}catch(e){}</script>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><img class="logo-img" src="img/logo.png" alt="" height="44">Voyage</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="login.html">Login &amp; Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="user-chip"><span class="avatar">U</span><span class="name"></span><button type="button">Logout</button></div>
+      <a href="login.html" class="btn btn-primary btn-sm login-link">Login</a>
+      <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="icon-btn menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO / WELCOME -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="hero-badge">🌍 Rated 4.9/5 by 48,000+ travellers</span>
+    <h1>Welcome to Voyage.<br>Discover <span class="typed" data-words='["mountain escapes","tropical beaches","hidden cities","wild safaris"]'>mountain escapes</span></h1>
+    <p class="lead">We design unforgettable journeys to the world’s most breathtaking places — so you can spend less time planning and more time wandering.</p>
+    <div class="hero-cta">
+      <a href="destinations.html" class="btn btn-primary">Explore Destinations →</a>
+      <a href="gallery.html" class="btn btn-outline">View Gallery</a>
+    </div>
+    <form class="hero-search" id="heroSearch" role="search">
+      <input type="text" placeholder="Where do you want to go? (e.g. Bali, beach, Japan)" aria-label="Search destinations">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+  <div class="float-card"><small>Next departure</small><b>Iceland · 12 Dec</b><small>4 seats left</small></div>
+  <div class="scroll-hint">⌄</div>
+</section>
+
+<!-- 2. STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><b data-count="48000" data-suffix="+">0</b><span>Happy travellers</span></div>
+      <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Destinations</span></div>
+      <div class="stat"><b data-count="15" data-suffix=" yrs">0</b><span>Of experience</span></div>
+      <div class="stat"><b data-count="98" data-suffix="%">0</b><span>Satisfaction rate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Why Voyage</span><h2>Travel made effortless, memories made to last</h2><p>Everything you need for a seamless trip, handled by people who genuinely love to travel.</p></div>
+    <div class="grid grid-3">
+      <div class="feature reveal" data-delay="0"><div class="ico">🧭</div><h3>Expert-crafted itineraries</h3><p>Every route is tested on the ground by our local guides, balancing icons with hidden gems.</p></div>
+      <div class="feature reveal" data-delay="120"><div class="ico">🛡️</div><h3>Safe &amp; flexible booking</h3><p>Free changes up to 14 days before departure and 24/7 support wherever you are.</p></div>
+      <div class="feature reveal" data-delay="240"><div class="ico">🌱</div><h3>Responsible travel</h3><p>Small groups, local hosts and carbon-offset flights keep destinations beautiful.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURED SLIDER -->
+<section id="featured" style="background:var(--surface-2)">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Featured destinations</span><h2>Where will you go next?</h2><p>Swipe through our most-loved journeys, or open any card for details and booking.</p></div>
+    <div class="slider reveal" id="destSlider">
+      <button class="slider-btn prev" aria-label="Previous">‹</button>
+      <div class="slider-viewport"><div class="slider-track"></div></div>
+      <button class="slider-btn next" aria-label="Next">›</button>
+      <div class="dots"></div>
+    </div>
+    <div style="text-align:center;margin-top:36px"><a href="destinations.html" class="btn btn-primary">See all destinations</a></div>
+  </div>
+</section>
+
+<!-- SMART MATCH (innovation) -->
+<section id="match" class="match-section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">✨ Voyage Smart Match</span><h2>Not sure where to go? Let us match you</h2><p>Answer 3 quick questions and our matching engine scores every destination against your vibe, budget and trip length.</p></div>
+    <div class="match-card reveal" id="matchCard">
+      <div class="match-progress"><i></i></div>
+      <div id="matchStep"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. HOW IT WORKS -->
+<section>
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">How it works</span><h2>Your trip in three simple steps</h2></div>
+    <div class="grid grid-3">
+      <div class="feature reveal"><div class="ico">1</div><h3>Pick a destination</h3><p>Browse, filter and compare journeys by style, budget and rating.</p></div>
+      <div class="feature reveal" data-delay="120"><div class="ico">2</div><h3>Send a request</h3><p>Choose dates and travellers — we’ll tailor a quote within 24 hours.</p></div>
+      <div class="feature reveal" data-delay="240"><div class="ico">3</div><h3>Pack &amp; go</h3><p>Receive your digital itinerary and meet your guide on arrival.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TESTIMONIALS SLIDER -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Testimonials</span><h2>Stories from our travellers</h2></div>
+    <div class="slider reveal">
+      <div class="slider-viewport"><div class="slider-track">
+        <div class="slide"><div class="quote"><div class="stars">★★★★★</div><p>“The Northern Lights trip was flawless. Every detail — from the guide to the hot springs — felt personal. We’re already planning Patagonia.”</p><div class="who"><div class="avatar">A</div><div><b>Aisha Rahman</b><span>Iceland, 2025</span></div></div></div></div>
+        <div class="slide"><div class="quote"><div class="stars">★★★★★</div><p>“Booking was effortless and the team replied in minutes when our flight changed. Bali was the holiday we didn’t know we needed.”</p><div class="who"><div class="avatar">D</div><div><b>Daniel Moreau</b><span>Bali, 2026</span></div></div></div></div>
+        <div class="slide"><div class="quote"><div class="stars">★★★★★</div><p>“Our family safari in the Serengeti was magical. The kids still talk about the migration every single day!”</p><div class="who"><div class="avatar">P</div><div><b>Priya Nair</b><span>Tanzania, 2026</span></div></div></div></div>
+      </div></div>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="cta" style="padding-top:88px">
+  <div class="container"><div class="cta-box reveal">
+    <h2>Ready for your next adventure?</h2>
+    <p>Create a free account to save favourites and request personalised trip quotes.</p>
+    <a href="login.html#register" class="btn btn-light">Join Voyage — it’s free</a>
+  </div></div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="index.html" class="logo" style="color:#fff"><img class="logo-img" src="img/logo.png" alt="" height="44">Voyage</a><p style="margin-top:14px">Curated journeys to the world’s most beautiful places.</p>
+        <div class="socials"><a href="#" aria-label="Instagram">📸</a><a href="#" aria-label="Twitter">🐦</a><a href="#" aria-label="YouTube">▶️</a></div></div>
+      <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="login.html#register">Register</a></li><li><a href="login.html#mytrips">My Trips</a></li><li><a href="login.html#contact">Contact us</a></li><li><a href="#" data-policy>Privacy Policy</a></li></ul></div>
+      <div><h4>Newsletter</h4><p>Get monthly inspiration and deals.</p>
+        <form class="news news-form" novalidate><input type="email" placeholder="your@email.com" aria-label="Email"><button class="btn btn-primary btn-sm" type="submit">Join</button></form><div class="news-msg"></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Voyage Travel Co. All rights reserved.</span><span>Made with ♥ for explorers</span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
