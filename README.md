@@ -134,3 +134,7 @@ No installation needed.
 **Suhas M N** — [@SuhasHustles](https://github.com/SuhasHustles) and **Srujan**
 
 Mysuru, Karnataka, India
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
